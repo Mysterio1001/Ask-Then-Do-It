@@ -20,7 +20,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "adapters/claude-code/plugin/ask-then-do-it"
 FIXTURES = ROOT / "tests/claude/fixtures/behavior"
-TARGET_VERSION = "1.5.0"
+TARGET_VERSION = "1.6.0"
 PROFILES = ("general", "claude-5")
 MODULES = (
     "orchestration.md", "lite-workflow.md", "requirements.md",

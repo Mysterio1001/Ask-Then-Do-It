@@ -28,12 +28,17 @@ Generic workflow 沒有讀取 Codex Config 的能力，會改用貼入工作流�
 | 實作前核准 | 需求、規格、Ticket 計畫共三個核准點 | 一般變更核准一次，指定文字或格式的小改可直接處理 |
 | 測試 | 每張 Ticket 可選新增測試、只跑既有測試或略過行為測試 | 不新增或修改測試，也不執行 TDD |
 | 驗證 | 依 Ticket 模式與風險執行完整、可追溯的驗證 | 靜態檢查，加上一個成功與一個失敗或邊界路徑 |
-| Review | 獨立、固定十二項視角，並留下證據 | 同一個 AI 做精簡 Review；修正 findings 前仍需使用者核准 |
+| Review | 依十二項視角審查並留下證據，環境支援時由獨立審查者負責 | 同一個 AI 做精簡 Review；修正 findings 前仍需使用者核准 |
 | 可追溯性 | 高，可跨工作階段接續 | 較低，新的工作階段不會延續未保存的流程狀態 |
 
 ## Full 模式
 
 Full 每次一次只問一個需求問題，也就是「一次問一題」，並保留可以跨工作階段閱讀的文件。Full 有三個正式核准點：需求共識、規格與 Ticket 計畫。
+
+**v1.6.0 如何自動分派 Ticket**
+
+- 你核准計畫後，主代理會先驗證並整合前置工作，再安排依賴這些工作的 Ticket。若你已核准某組 Ticket 平行執行，且其中至少兩張可獨立開工、至少有兩個可用的子代理，主代理就會自動分派。每個子代理負責一張，同時最多三個。
+- 每收到一份結果，主代理就會核對，並把下一張可安全開工的 Ticket 分派給新的子代理，不必等整組做完。若一開始只有一張可開工、無法安全平行執行或環境不支援，主代理會逐張實作。若環境只支援對話，主代理會說明如何交接，然後停止。
 
 ```mermaid
 flowchart TD
@@ -45,11 +50,11 @@ flowchart TD
     F_SPECIFICATION_GATE{"核准點 2：核准完整規格？"}
     F_TICKETS["4. 規劃垂直 Tickets<br/>決定每張 Ticket 的測試方式"]
     F_TICKET_PLAN_GATE{"核准點 3：核准完整 Ticket 計畫？"}
-    F_TEST_CHOICE{"5. 依已核准的測試選擇分流"}
+    F_TEST_CHOICE{"5. 安排可開工的 Ticket<br/>依已核准的測試選擇分流"}
     F_TDD["加上測試<br/>TDD：Red、Green、Refactor"]
     F_DIRECT["略過行為測試<br/>Direct：tests: skipped-by-user"]
     F_EXISTING["只跑既有測試<br/>Direct：記錄實際結果"]
-    F_EVIDENCE["6. 留下實作證據"]
+    F_EVIDENCE["6. 留下實作證據<br/>整合變更並驗證整體結果"]
     F_REVIEW["7. 十二項視角 Review"]
     F_COMPLETE["8. 回報完成<br/>證據缺口與殘餘風險"]
     F_ARCHITECTURE["架構改善分析"]
@@ -72,7 +77,7 @@ flowchart TD
     F_TDD --> F_EVIDENCE
     F_DIRECT --> F_EVIDENCE
     F_EVIDENCE --> F_REVIEW
-    F_REVIEW -->|可完成或不核准修正| F_COMPLETE
+    F_REVIEW -->|無阻礙交付的問題| F_COMPLETE
     F_REVIEW -->|已核准局部修正| F_TEST_CHOICE
     F_REVIEW -->|系統性問題| F_ARCHITECTURE
     F_ARCHITECTURE --> F_SPECIFICATION
@@ -84,8 +89,8 @@ flowchart TD
 4. **拆成垂直 Tickets。** 每張 Ticket 交付一個可獨立驗證的結果。AI 逐張提供測試建議，提醒執行測試可能增加工時、不加測試會降低信心，再由你一次決定每張 Ticket 的測試方式；完整 Ticket 計畫經你核准，這是第三個核准點。
 5. **依測試選擇實作。** 在 Full 內部，新增測試對應 `tdd`，只跑既有測試及略過行為測試都對應 `direct`；使用者不需要用這些內部名稱回答。
 6. **留下實作證據。** `$implement-tdd` 依 `Red`、`Green`、`Refactor` 實作並記錄實際測試結果。`$implement-direct` 不修改測試檔。選「只跑既有測試」時記錄相關測試的實際結果；選「略過行為測試」時記錄 `tests: skipped-by-user`。舊版已核准的 direct 計畫維持略過測試。
-7. **Review。** Review 對照核准內容、差異與驗證，使用十二項視角找出錯誤與維護風險。系統性問題先做架構改善分析，再回到規格與 Ticket 流程，不直接擴大修改。
-8. **完成。** AI 說明交付內容、實際驗證、未取得的證據與殘餘風險；已保存的文件可供下一個工作階段接續。
+7. **Review。** 主代理整合所有變更後，依每張 Ticket 核准的測試範圍驗證整體結果，再把核准內容、最終差異與原始驗證結果交給未參與實作的獨立審查者，在全新對話中依十二項視角進行唯讀審查。若無法安排獨立審查，主代理會說明原因，並註明由自己審查。系統性問題先做架構改善分析，再回到規格與 Ticket 計畫。
+8. **完成。** 只要還有阻礙交付的問題，即使你拒絕修正，也不能交付。修正經核准並完成後，會重新驗證與審查。主代理會回報實際分工、改為逐張處理的原因、交付內容、驗證結果、證據缺口與殘餘風險。已保存的文件可供下一個工作階段接續。
 
 沉默、無關回覆或 AI 自己更改狀態，都不能代替上述核准。
 

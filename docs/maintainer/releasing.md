@@ -58,9 +58,9 @@ python scripts/build_release.py --allow-test-output-root --output-root <candidat
 
 | 平台 | 展開目錄 | ZIP（相對 output root） |
 | --- | --- | --- |
-| Codex | `codex/ask-then-do-it` | `codex/ask-then-do-it-1.5.0.zip` |
-| Generic | `generic/ask-then-do-it-generic-1.5.0` | `generic/ask-then-do-it-generic-1.5.0.zip` |
-| Claude | `claude/ask-then-do-it` | `claude/ask-then-do-it-claude-1.5.0.zip` |
+| Codex | `codex/ask-then-do-it` | `codex/ask-then-do-it-1.6.0.zip` |
+| Generic | `generic/ask-then-do-it-generic-1.6.0` | `generic/ask-then-do-it-generic-1.6.0.zip` |
+| Claude | `claude/ask-then-do-it` | `claude/ask-then-do-it-claude-1.6.0.zip` |
 
 三平台 inventory 必須符合來源與 release config。展開內容與 ZIP 相對清單／bytes 相同，ZIP metadata 固定，拒絕重複成員、路徑逃逸、symlink、未知檔案與非預期目錄。每個 archive 在 `checksums.sha256` 恰有一筆 SHA-256，順序穩定；catalogs、tests、維護 evidence、local state 與機器路徑不得進 consumer payload。
 
@@ -110,6 +110,6 @@ python scripts/validate_release_evidence.py --config release/release.json --ledg
 
 不要改寫已發布 tag 或把新文件升版套到舊 ledger。歷史原始文件可在已核准清理後移出工作目錄，但 bytes、hash 與定位必須能找回；保存方式見[歷史來源](../evidence/release-history.md#archive)。
 
-固定 `--preview-claude` 入口仍只適用 `1.4.0-preview.1` 的來源。它不能用目前 1.5.0 source 建立 preview；若要重現，使用相應歷史 source 和隔離 output。這次升版沒有退役此功能或移除其安全測試。
+固定 `--preview-claude` 入口仍只適用 `1.4.0-preview.1` 的來源。它不能用目前 1.6.0 source 建立 preview；若要重現，使用相應歷史 source 和隔離 output。這次升版沒有退役此功能或移除其安全測試。
 
 [回到 README](../../README.md)

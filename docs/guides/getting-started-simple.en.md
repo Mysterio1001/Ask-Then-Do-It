@@ -28,12 +28,17 @@ The Generic workflow cannot read Codex Config. It instead uses the default-mode 
 | Approval before implementation | Three gates: requirements, specification, and Ticket plan | One for ordinary changes; exact presentation edits can proceed immediately |
 | Tests | Choose per Ticket: add tests, run existing tests only, or skip behavioral tests | Adds or modifies no tests and does not use TDD |
 | Validation | Complete, traceable verification proportional to Ticket mode and risk | Static checks plus one success and one failure or boundary path |
-| Review | Independent twelve-perspective Review with evidence | Compact Review by the same AI; user approval still precedes finding corrections |
+| Review | Twelve perspectives with evidence and an independent reviewer when available | Compact Review by the same AI; user approval still precedes finding corrections |
 | Traceability | High and resumable across sessions | Lower; unpersisted workflow state does not continue into a new session |
 
 ## Full mode
 
 Full asks one requirements question at a time and keeps documents that another session can inspect. Full has three formal approval gates: requirements consensus, the specification, and the Ticket plan.
+
+**Automatic Ticket scheduling in v1.6.0**
+
+- After you approve the plan, the main agent schedules Tickets whose prerequisites it has verified and integrated. For groups you approve to run in parallel, it automatically starts work when at least two independent Tickets are ready and two or more workers are available. Each Ticket gets a new worker, with up to three workers active at once.
+- As each result arrives, the main agent checks it and assigns the next safe Ticket without waiting for the whole group. If only one Ticket is ready at the outset or parallel work is unsafe or unavailable, the main agent implements one Ticket at a time. In a conversation-only environment, it explains how to hand off the work and stops.
 
 ```mermaid
 flowchart TD
@@ -45,11 +50,11 @@ flowchart TD
     F_SPECIFICATION_GATE{"Gate 2: Approve complete specification?"}
     F_TICKETS["4. Plan vertical Tickets<br/>Choose tests for every Ticket"]
     F_TICKET_PLAN_GATE{"Gate 3: Approve complete Ticket plan?"}
-    F_TEST_CHOICE{"5. Route by approved test choice"}
+    F_TEST_CHOICE{"5. Schedule ready Tickets<br/>Follow each approved test choice"}
     F_TDD["Add tests<br/>TDD: Red, Green, Refactor"]
     F_DIRECT["Skip behavioral tests<br/>Direct: tests: skipped-by-user"]
     F_EXISTING["Run existing tests only<br/>Direct: record actual outcomes"]
-    F_EVIDENCE["6. Record implementation evidence"]
+    F_EVIDENCE["6. Record evidence<br/>Integrate and verify the combined changes"]
     F_REVIEW["7. Review with twelve perspectives"]
     F_COMPLETE["8. Report completion<br/>Evidence gaps and residual risks"]
     F_ARCHITECTURE["Architecture improvement analysis"]
@@ -72,7 +77,7 @@ flowchart TD
     F_TDD --> F_EVIDENCE
     F_DIRECT --> F_EVIDENCE
     F_EVIDENCE --> F_REVIEW
-    F_REVIEW -->|Ready or correction declined| F_COMPLETE
+    F_REVIEW -->|No blockers remain| F_COMPLETE
     F_REVIEW -->|Approved local correction| F_TEST_CHOICE
     F_REVIEW -->|Systemic issue| F_ARCHITECTURE
     F_ARCHITECTURE --> F_SPECIFICATION
@@ -84,8 +89,8 @@ flowchart TD
 4. **Split the work into vertical Tickets.** Each Ticket delivers an independently verifiable outcome. The AI recommends a test choice for each Ticket, warns that running tests may add time and declining tests lowers confidence, then collects all choices in one response. Your approval of the complete Ticket plan is the third gate.
 5. **Implement according to the test choice.** Full maps adding tests to `tdd`. Running existing tests only and skipping behavioral tests both map to `direct`.
 6. **Keep implementation evidence.** `$implement-tdd` records actual `Red`, `Green`, and `Refactor` results. `$implement-direct` leaves test files untouched. It records actual results for relevant existing tests when selected, or `tests: skipped-by-user` when tests were declined. Legacy direct approvals keep their original skip.
-7. **Review.** Review compares the approved material, diff, and verification through twelve perspectives. A systemic issue receives architecture improvement analysis and returns through specification and Ticket planning instead of silently expanding the change.
-8. **Complete.** The AI reports delivered behavior, observed verification, unavailable evidence, and residual risks. Saved workflow documents allow a later session to continue.
+7. **Review.** After integrating all changes, the main agent verifies the combined result using only tests approved for each Ticket. An independent reviewer who did no implementation then checks the approved material, final diff, and raw results from twelve perspectives in a fresh, read-only session. If independent Review is unavailable, the main agent explains why and discloses that it reviewed its own work. Systemic issues go through architecture analysis, specification, and Ticket planning.
+8. **Complete.** Unresolved blockers prevent delivery even if you decline a fix. Approved fixes go through verification and Review again. The main agent reports assignments, reasons for sequential work, delivered behavior, verification results, missing evidence, and residual risks. Saved documents let another session resume.
 
 Silence, an unrelated response, or an AI-generated status change cannot replace any approval.
 

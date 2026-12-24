@@ -6,7 +6,7 @@ Claude Desktop Skills と、長いテキストを受け取れるその他の AI 
 
 パッケージをダウンロードし、Claude Desktop の Skills 機能から ZIP をアップロードします。ZIP 内の一つのパッケージフォルダーの直下に `SKILL.md` があり、先頭に YAML の `name` と `description` を含みます。テキストのみのホストでは ZIP を展開します。パッケージ直下の `SKILL.md` は全機能用、`LITE.md` は Lite 用です。
 
-[ダウンロード ask-then-do-it-generic-1.5.0.zip](https://github.com/Mysterio1001/Ask-Then-Do-It/releases/download/v1.5.0/ask-then-do-it-generic-1.5.0.zip)
+[ダウンロード ask-then-do-it-generic-1.6.0.zip](https://github.com/Mysterio1001/Ask-Then-Do-It/releases/download/v1.6.0/ask-then-do-it-generic-1.6.0.zip)
 
 ## 使い始める
 

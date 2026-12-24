@@ -15,35 +15,32 @@ Match user-facing communication and generated artifacts to the user's language w
 
 Direct selection of this Skill chooses this Full-workflow stage, not top-level `full`. Before stage behavior, require a current-operation mode proof from `$ask-then-do-it`; never persist or reuse mode.
 
-- Missing proof: stop and delegate to `$ask-then-do-it`.
-- In either mode, fulfill a standalone read-only request immediately from evidence. Report findings and limits without writes; use the following routes for formal stages.
+- Missing proof: assigned reviewers stop and report to the main agent. For direct entry, stop and delegate to `$ask-then-do-it`.
+- In either mode, fulfill a standalone read-only request immediately from evidence. Preserve the requested scope, depth and independence. Report findings and limits without writes. The following routes apply to formal stages.
 - Proven `lite`: stop this Full stage and route to the Lite workflow.
 - Proven `full`: continue with this stage's prerequisites and gates.
 
 ## Create an independent view
 
-When the runtime permits, delegate the review to a fresh subagent that did not implement the change. Provide only:
+For Full delivery, only the main agent starts Review and only after integration and combined verification within each Ticket's test authorization. With proven `multi_agent`, automatically assign a read-only reviewer in a fresh context that did not implement the change. The reviewer must not delegate or start another Review.
 
-- Applicable repository instructions.
-- Approved specification and ticket.
-- Final diff and relevant surrounding code.
-- Test changes and raw verification results.
+Provide only the reviewer role, current Full proof, applicable instructions, Approved requirements and Specification, every in-scope Approved Ticket with its mode and test choice, the final combined diff and surrounding code, test changes and raw implementation and verification evidence. Exclude conversation history, worker conclusions, expected findings and proposed verdicts.
 
-Do not provide the implementer's defenses, expected findings, or a proposed verdict. Ask the reviewer to inspect the artifacts as a normal review task. If independent execution is unavailable, deliberately rebuild context from the same raw artifacts before reviewing.
+If delegated, wait for the reviewer to finish. The main agent must validate each finding against the evidence and integrate confirmed findings. Blocking findings prevent delivery. After authorized fixes, repeat combined verification and obtain a fresh Review under the same rules.
 
 ## Label evidence and independence
 
 Choose and state the Review label before findings:
 
 - Use `independent` only when a fresh reviewer context did not implement the change and was not anchored by implementer conclusions.
-- Use `non-independent` when the same context implemented the change or isolation cannot be demonstrated.
-- Use `limited-evidence` when only user-supplied excerpts or incomplete raw artifacts are available; also state whether the reviewer context is independent.
+- If isolation is unavailable or unproven, disclose why. With tools, review the raw inputs in the main context and label it `non-independent`.
+- Use `limited-evidence` when only user-supplied excerpts or incomplete raw artifacts are available. State whether the reviewer context is independent and do not claim a completed repository Review.
 
 Never use a stronger label than the available evidence and runtime isolation can prove.
 
 ## Preserve the implementation mode
 
-- Read and retain the Ticket's Approved `tdd` or `direct` mode.
+- Read and retain each Ticket's Approved `tdd` or `direct` mode.
 - For a `direct` Ticket with skipped tests (including legacy approvals), retain `tests: skipped-by-user`, identify unavailable behavioral evidence, untested areas, and external test constraints. Do not execute or prescribe automatic execution of declined behavioral tests.
 - A `direct` Ticket may appear complete when approved behavior is present and no blocking finding remains, without claiming TDD. For `Run existing tests only`, confirm test files were unchanged, report only observed existing-test results, and disclose unavailable coverage or unresolved failures.
 - If the supplied mode conflicts with the Approved Ticket Plan, stop at the plan gate rather than choosing a route.
@@ -66,7 +63,7 @@ For any `finding`, include its trigger, impact, evidence, and tightest location 
 
 ## Route systemic findings
 
-Keep a local concern in this Review Report. When evidence shows a cross-module or systemic issue, hand the raw finding and affected scope to `$improve-architecture` for diagnosis only. If an accepted Architecture Improvement Report already tracked the same issue, reference it instead of creating a duplicate record.
+Keep a local concern in this Review Report. Only the main agent routes a cross-module or systemic finding and affected scope to `$improve-architecture` for diagnosis. If an accepted Architecture Improvement Report already tracked the same issue, reference it instead of creating a duplicate record.
 
 ## Validate each finding
 
@@ -95,8 +92,8 @@ After findings, state:
 
 - Verification performed and evidence unavailable.
 - Residual risks and untested areas.
-- Whether the approved ticket appears complete.
+- Whether each Approved Ticket appears complete.
 
-If no actionable findings exist, say so explicitly and still identify residual risks or verification gaps. Do not modify code unless the user separately asks for fixes.
+If no actionable findings exist, say so explicitly and still identify residual risks or verification gaps. Reviewers never modify code. A separate request for fixes goes to the main agent.
 
 Emit a Review Report using the portable artifact contract for the common envelope. Preserve the stated Review label, evidence unavailable, residual risks, untested areas, and completion assessment in the artifact.

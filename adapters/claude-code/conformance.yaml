@@ -1,7 +1,7 @@
 adapter_id: claude-code
-adapter_version: 1.5.0
+adapter_version: 1.6.0
 target: claude-code-plugin
-core_version: 1.5.0
+core_version: 1.6.0
 capabilities:
 - conversation
 - tools
@@ -47,8 +47,11 @@ capability_evidence:
   - adapters/claude-code/plugin/ask-then-do-it/profiles/general/tdd-implementation.md
   - tests/claude/test_router_contract.py
   multi_agent:
+  - adapters/claude-code/plugin/ask-then-do-it/profiles/general/orchestration.md
+  - adapters/claude-code/plugin/ask-then-do-it/profiles/claude-5/orchestration.md
   - adapters/claude-code/plugin/ask-then-do-it/agents/ask-then-do-it-reviewer.md
   - tests/claude/test_public_plugin_contract.py
+  - tests/conformance/test_ticket_dispatch.py
 validation:
   status: unverified
   environment: Source contract and offline tests only; authenticated host, model behavior,

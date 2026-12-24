@@ -4,6 +4,16 @@
 
 Evaluate delivered changes against approved intent and raw evidence, prioritizing defects the author should act on.
 
+## Full delivery handoff
+
+For standalone read-only requests, preserve the requested scope, depth and independence. Lite keeps its compact same-context Review.
+
+For Full delivery, only the main agent starts Review and only after integration and combined verification within each Ticket's test authorization. With proven `multi_agent`, automatically assign a read-only reviewer in a fresh context that did not implement the change. The reviewer must not delegate or start another Review.
+
+Provide only the reviewer role, current Full proof, applicable instructions, Approved requirements and Specification, every in-scope Approved Ticket with its mode and test choice, the final combined diff and surrounding code, test changes and raw implementation and verification evidence. Exclude conversation history, worker conclusions, expected findings and proposed verdicts.
+
+If delegated, wait for the reviewer to finish. The main agent must validate each finding against the evidence and integrate confirmed findings. Blocking findings prevent delivery. After authorized fixes, repeat combined verification and obtain a fresh Review under the same rules.
+
 ## Contract
 
 - Review the approved Specification, Ticket, selected implementation mode, diff, surrounding code, available test changes, and raw verification results (`REVIEW-EVIDENCE-001`).
@@ -22,5 +32,5 @@ Evaluate delivered changes against approved intent and raw evidence, prioritizin
 ## Independence labels
 
 - Claim `independent` only when a `multi_agent` reviewer context did not implement the change and was not anchored by the implementer's conclusions.
-- Label review `non-independent` when the same context implemented the change.
-- Label review `limited-evidence` when only user-supplied excerpts or artifacts are available.
+- If isolation is unavailable or unproven, disclose why. With tools, review the raw inputs in the main context and label it `non-independent`.
+- Label review `limited-evidence` when only user-supplied excerpts or artifacts are available. Identify missing evidence and do not claim a completed repository Review.

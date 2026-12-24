@@ -15,7 +15,7 @@ codex plugin add ask-then-do-it@ask-then-do-it
 <details>
 <summary>ZIP fallback</summary>
 
-[Download ask-then-do-it-1.5.0.zip](https://github.com/Mysterio1001/Ask-Then-Do-It/releases/download/v1.5.0/ask-then-do-it-1.5.0.zip)
+[Download ask-then-do-it-1.6.0.zip](https://github.com/Mysterio1001/Ask-Then-Do-It/releases/download/v1.6.0/ask-then-do-it-1.6.0.zip)
 
 Keep the complete `ask-then-do-it/` folder, not only `skills/`. Place it in `plugins/ask-then-do-it/` of an existing editable local Marketplace whose entry points there, then run:
 

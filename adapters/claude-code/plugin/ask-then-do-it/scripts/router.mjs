@@ -6,10 +6,10 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 
 const PLUGIN = "ask-then-do-it";
-const VERSION = "1.5.0";
+const VERSION = "1.6.0";
 const STATE_SCHEMA_VERSION = 1;
 const MINIMUM_NODE_MAJOR = 22;
-const MAPPING_SEMANTIC_SHA256 = "127e89a8ba26d104e29bea9b395017a2da6a8308a01c5cdf94cf324704194977";
+const MAPPING_SEMANTIC_SHA256 = "7b203bb47e09cd4a461f1d333067bbd1580e4eda1afa1aa7f33440d376a149e8";
 const MAPPING_KEYS = new Set([
   "schema_version",
   "release_version",

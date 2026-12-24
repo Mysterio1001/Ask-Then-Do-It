@@ -1,9 +1,9 @@
 # Generic Workflow Orchestration Prompt
 
 Prompt ID: `generic.orchestration`
-Prompt version: `1.5.0`
+Prompt version: `1.6.0`
 Required capability: `conversation`
-Core version: `1.5.0`
+Core version: `1.6.0`
 
 ## Required inputs
 
@@ -53,6 +53,7 @@ For resolved Full, preserve the complete existing route (`FULL-PRESERVE-001`):
 - Route to the first unmet condition: requirement consensus, Approved Specification, Approved Ticket Plan, eligible implementation, evidence-based review, then evidence-supported completion.
 - Ticket Planning collects all plain-language test choices in one batch and maps adding tests to `tdd` and both running existing tests only and skipping behavioral tests to `direct`; never ask the user to choose those internal names as the initial decision.
 - Route an eligible Approved `tdd` Ticket to `tdd-implementation.md` and an eligible Approved `direct` Ticket to `direct-implementation.md`.
+- In conversation mode, include dependency order, ownership, approved parallel groups and each Ticket's test choice in the handoff. Do not dispatch workers or claim execution. A capable host must recheck prerequisites, scope and isolation before scheduling work.
 - Never infer a default implementation mode from silence, repository conventions, risk, another Ticket, or workflow history.
 - Return a missing, unknown, conflicting, or changed Ticket mode to `ticket-planning.md`. A changed Approved mode returns the plan to `Draft` and requires reapproval.
 - Never infer approval from silence, unrelated responses, a prior artifact's approval, or status text without corresponding approval evidence.

@@ -19,7 +19,7 @@ Claude model **4.6+**、Claude Code **2.1.251+** が必要です。モデルの�
 
 ダウンロード後、Release の checksums ファイルで SHA-256 を確認できます。
 
-[ダウンロード ask-then-do-it-claude-1.5.0.zip](https://github.com/Mysterio1001/Ask-Then-Do-It/releases/download/v1.5.0/ask-then-do-it-claude-1.5.0.zip)
+[ダウンロード ask-then-do-it-claude-1.6.0.zip](https://github.com/Mysterio1001/Ask-Then-Do-It/releases/download/v1.6.0/ask-then-do-it-claude-1.6.0.zip)
 
 完全な Plugin をダウンロードして展開します。ターミナルから起動するたびに次を指定します。
 

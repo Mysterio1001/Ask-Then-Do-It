@@ -76,11 +76,39 @@ For a standalone read-only review or diagnosis, inspect the requested evidence a
 
 Inspect applicable repository instructions, current changes, the Project Knowledge Base, and supplied artifacts. Validate each artifact's type, stable ID, workflow ID, Core version, status, inputs, assumptions, deferred work, handoff, and approval evidence. Reuse relevant Approved artifacts; edited status without approval is not approval.
 
-Direct architecture diagnosis takes precedence over the delivery gates after mode, capability, and diagnostic safety resolution; it does not require an Approved Specification or Ticket Plan. It grants diagnostic authority only. For delivery work, choose the first unmet condition: requirement consensus; Approved Specification; Approved Ticket Plan with every plain-language test choice and mapped mode; one eligible Ticket implementation through its Approved `tdd` or `direct` route; evidence-based Review; completion. Never infer a Ticket mode. Contradiction returns to the earliest affected delivery gate.
+Direct architecture diagnosis takes precedence over the delivery gates after mode, capability, and diagnostic safety resolution. It does not require an Approved Specification or Ticket Plan. It grants diagnostic authority only. For delivery work, choose the first unmet condition in order from requirement consensus to Approved Specification, Approved Ticket Plan with every plain-language test choice and mapped mode, coordinated implementation, evidence-based Review and completion. Never infer a Ticket mode. Contradiction returns to the earliest affected delivery gate.
 
 Use normal requirement interrogation for a fresh self-contained request. Automatically use documented requirements when a Project Knowledge Base exists, an existing system changes, or durable knowledge is likely; announce that evidence-based reason. Honor an explicit stage or requirement-mode choice unless it breaks an approval or safety gate.
 
 All gated artifacts start Draft and become Approved only after approval of the exact displayed content. Full retains Requirement Decision Record, Knowledge Base synchronization where applicable, Specification, Ticket Plan, per-Ticket implementation evidence, Review, and architecture contracts.
+
+## Coordinate Full Tickets
+
+The main agent alone schedules, accepts, integrates and verifies work. Start only for Full implementation in the user's requested scope after Specification and Ticket Plan approval. Track each Ticket ID, prerequisites, state, owner and evidence. Keep one active owner per Ticket. Release dependents only after checking the actual diff, scope, acceptance criteria and authorized results, then integrating the prerequisite.
+
+Before every scheduling decision, process failures and conflicts. Block dependents of failed or disputed Tickets. On conflict or scope drift, pause affected work. Confirm affected workers have stopped, inspect partial edits and preserve unrelated changes before retry, reassignment or local takeover. If delegation fails, reconcile started work and fall back to sequential execution. Return invalid approvals, cycles or missing prerequisites to the earliest affected gate.
+
+For local and delegated work, derive allowed checks from all Approved test choices before execution, including legacy skips. Pass only the applicable limits to each worker. Split or defer checks that could run declined tests. Never mark a required check complete without evidence.
+
+On entry and after each result, select pending Tickets with integrated prerequisites in plan order. Prefer the first ready parallel group. Parallel work must fit an approved group with settled contracts, disjoint files and core abstractions, independent verification and no fixture or migration conflicts. Recheck against active workers and the current tree. Count only mutually compatible work. If safety is uncertain or unapproved, admit one Ticket alone when idle.
+
+Use the first matching row. Ready counts selected Tickets, Active counts running workers and Free counts usable isolated worker slots capped at three minus Active. Free is zero unless the host permits isolated implementation workers under proven `multi_agent`. A reviewer alone is insufficient. A plus sign gives a lower bound and * matches any count.
+
+| Ready | Active | Free | Action |
+| --- | --- | --- | --- |
+| 0 | 0 | * | reconcile |
+| 2+ | 0 | 2+ | dispatch |
+| * | 0 | * | local |
+| 0 | 1+ | * | wait |
+| * | 1+ | 0 | wait |
+| * | 1+ | * | dispatch |
+
+- **dispatch** — automatically use the Agent tool to start one fresh worker per selected Ticket up to Free, without asking again. For each assignment load only the current profile's `tdd-implementation.md` or `direct-implementation.md` per Approved mode. Preserve current profile constraints. Send only its role, current Full proof, instructions, Approved Ticket, relevant Specification, approval and prerequisite evidence, ownership, mode, test choice and allowed checks. Workers return local evidence and blockers, then stop. No nested delegation.
+- **local** — the main agent implements one Ticket with tools. Conversation-only hosts describe the handoff and stop.
+- **wait** — await one result, then reassess immediately without waiting for the batch.
+- **reconcile** — proceed to verification only when all scoped Tickets are integrated. Otherwise resolve or report blockers. Never spin or treat stalled work as complete.
+
+After integration the main agent runs combined verification within each Ticket's test authorization. Exclude declined tests. Split checks or disclose unavailable coverage. On failure, reopen affected work and invalidate dependent results before retrying. On success, send the final diff and raw evidence to `review.md`, using a fresh read-only reviewer where supported. Report actual assignments, fallback reasons and gaps.
 
 ## Route Full architecture diagnosis
 

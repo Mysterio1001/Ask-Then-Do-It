@@ -6,13 +6,13 @@ Artifact ID: `ask-then-do-it-project-knowledge-base`
 
 Workflow ID: `repository-cleanup-2026-09-10`
 
-Core version: `1.5.0`
+Core version: `1.6.0`
 
 Status: Consolidated — 既有核准知識的整理；不新增產品行為核准。
 
 Inputs: 現行 Core／adapter sources、既有核准需求／規格／計畫、最新關鍵 Reviews 與發布收據；原始版本見[來源索引](../evidence/release-history.md#document-sources)。
 
-Assumptions: 當前來源 1.5.0，required release contract、Claude static/package assurance 與 optional live qualification 分開判斷；歷史 1.4.0／1.4.1 核准、Review、收據、hash 與實測紀錄保留原版本。
+Assumptions: 當前來源 1.6.0，required release contract、Claude static/package assurance 與 optional live qualification 分開判斷；歷史 1.4.0／1.4.1 核准、Review、收據、hash 與實測紀錄保留原版本。
 
 Deferred: 未接受的架構提案列在[狀態文件](status.md)；Claude live qualification 與 Codex exact GPT-5.x／GPT-6 fresh-session compatibility 均保留為非阻擋的 `unverified` 項目。
 
@@ -117,6 +117,6 @@ Approval: 原始 Knowledge Base 於 2026-08-13 核准；使用者於 2026-08-17 
 
 上述為原始知識庫的歷史核准來源；其原始 bytes 同時保存在清理快照。
 
-使用者於 2026-11-22 確認 Core、Codex、Claude Code 與 Generic 本次一同升至 1.5.0。
+使用者於 2026-11-22 確認 Core、Codex、Claude Code 與 Generic 當時一同升至 1.5.0。
 
 [回到 README](../../README.md)

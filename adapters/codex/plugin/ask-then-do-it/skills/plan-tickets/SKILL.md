@@ -69,22 +69,17 @@ Keep tickets small enough for one agent to complete with the relevant context, b
 
 ## Analyze parallel work
 
-Mark tickets parallel-safe only when:
+The main agent alone maps the dependency graph by Ticket ID and defines ownership boundaries within explicit user scope. Keep the plan Draft until cycles and missing prerequisites are resolved.
 
-- Their shared contracts are already approved.
-- They have no unresolved dependency between them.
-- They will not modify the same files or core abstraction.
-- Their test fixtures and migrations cannot conflict.
-- Each result can be integrated and verified independently.
-
-When any condition is uncertain, mark the tickets sequential.
+Show dependency order. Propose parallel groups only for mutually independent Tickets with settled contracts, disjoint files and core abstractions, no fixture or migration conflicts, and independent integration and verification. Confirm shared contracts are approved. When any condition is uncertain, mark the tickets sequential.
 
 ## Run the plan gate
 
 1. Save the plan with `Status: Draft` and link the approved specification.
 2. Present the complete Ticket definitions, dependency order, vertical outcomes, and proposed parallel groups.
 3. Present every recommendation, then collect all plain-language test choices in one batch. Accept a single choice for all Tickets or an explicit mixed selection; ask only about unresolved Tickets when necessary.
-4. Map each resolved choice to its internal mode, present the complete Ticket definitions and test choices, then ask the user to approve or revise the plan.
+4. Map each resolved choice to its internal mode. Recheck groups against those choices. Present the complete Ticket definitions, groups and test choices, then ask the user to approve or revise the plan. One approval covers the displayed parallel groups and test choices.
 5. After explicit approval, set `Status: Approved` and preserve both the test choices and mapped modes.
+6. Pass the complete Approved plan and explicit user scope to the main agent's scheduler. Leave dispatch to `$ask-then-do-it`.
 
 Do not invoke `$implement-tdd` or `$implement-direct` before the plan is approved. Changing a test choice or mapped mode after approval returns the plan to `Draft` and requires reapproval before affected implementation continues.

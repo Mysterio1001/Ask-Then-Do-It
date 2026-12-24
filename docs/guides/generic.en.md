@@ -6,7 +6,7 @@ For Claude Desktop Skills and other AI services that accept long text. Upload th
 
 Download the package. In Claude Desktop, upload the ZIP through the Skills interface. It contains one package folder with `SKILL.md` at that folder's root, starting with YAML `name` and `description` fields. For a text-only host, extract the package. Its root contains `SKILL.md` for the complete workflow and `LITE.md` for Lite.
 
-[Download ask-then-do-it-generic-1.5.0.zip](https://github.com/Mysterio1001/Ask-Then-Do-It/releases/download/v1.5.0/ask-then-do-it-generic-1.5.0.zip)
+[Download ask-then-do-it-generic-1.6.0.zip](https://github.com/Mysterio1001/Ask-Then-Do-It/releases/download/v1.6.0/ask-then-do-it-generic-1.6.0.zip)
 
 ## Getting started
 

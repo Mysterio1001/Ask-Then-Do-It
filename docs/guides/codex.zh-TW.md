@@ -15,7 +15,7 @@ codex plugin add ask-then-do-it@ask-then-do-it
 <details>
 <summary>ZIP 備援</summary>
 
-[下載 ask-then-do-it-1.5.0.zip](https://github.com/Mysterio1001/Ask-Then-Do-It/releases/download/v1.5.0/ask-then-do-it-1.5.0.zip)
+[下載 ask-then-do-it-1.6.0.zip](https://github.com/Mysterio1001/Ask-Then-Do-It/releases/download/v1.6.0/ask-then-do-it-1.6.0.zip)
 
 保留完整 `ask-then-do-it/`，不要只複製 `skills/`。將它放到已設定且可修改的本機 Marketplace 的 `plugins/ask-then-do-it/`，其 entry 也須指向該位置，再執行：
 

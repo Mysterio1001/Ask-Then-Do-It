@@ -19,7 +19,7 @@
 
 下載後可依 Release 的 checksums 檔核對 SHA-256。
 
-[下載 ask-then-do-it-claude-1.5.0.zip](https://github.com/Mysterio1001/Ask-Then-Do-It/releases/download/v1.5.0/ask-then-do-it-claude-1.5.0.zip)
+[下載 ask-then-do-it-claude-1.6.0.zip](https://github.com/Mysterio1001/Ask-Then-Do-It/releases/download/v1.6.0/ask-then-do-it-claude-1.6.0.zip)
 
 下載並解壓縮完整 Plugin。每次從終端機啟動時加上：
 

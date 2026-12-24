@@ -6,7 +6,7 @@
 
 下載套件後，在 Claude Desktop 的 Skills 功能直接上傳 ZIP。ZIP 內有一個套件資料夾，`SKILL.md` 位於該資料夾根目錄，開頭包含 YAML `name` 與 `description` 欄位。使用純文字服務時，解壓縮 ZIP 即可取得完整流程的 `SKILL.md` 與精簡流程的 `LITE.md`。
 
-[下載 ask-then-do-it-generic-1.5.0.zip](https://github.com/Mysterio1001/Ask-Then-Do-It/releases/download/v1.5.0/ask-then-do-it-generic-1.5.0.zip)
+[下載 ask-then-do-it-generic-1.6.0.zip](https://github.com/Mysterio1001/Ask-Then-Do-It/releases/download/v1.6.0/ask-then-do-it-generic-1.6.0.zip)
 
 ## 開始使用
 

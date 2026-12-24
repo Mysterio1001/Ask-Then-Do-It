@@ -15,7 +15,7 @@ codex plugin add ask-then-do-it@ask-then-do-it
 <details>
 <summary>ZIP フォールバック</summary>
 
-[ダウンロード ask-then-do-it-1.5.0.zip](https://github.com/Mysterio1001/Ask-Then-Do-It/releases/download/v1.5.0/ask-then-do-it-1.5.0.zip)
+[ダウンロード ask-then-do-it-1.6.0.zip](https://github.com/Mysterio1001/Ask-Then-Do-It/releases/download/v1.6.0/ask-then-do-it-1.6.0.zip)
 
 `skills/` だけでなく完全な `ask-then-do-it/` を保持します。設定済みで編集可能なローカル Marketplace の `plugins/ask-then-do-it/` に置き、entry もそこを指すようにしてから実行します。
 

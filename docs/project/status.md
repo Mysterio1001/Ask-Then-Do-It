@@ -8,7 +8,7 @@
 
 | 項目 | 狀態 | 可支持的結論 |
 | --- | --- | --- |
-| Core、Codex、Generic、Claude 來源版本 | 來源已統一為 1.5.0 | 正式下載與三個套件均對應 `v1.5.0` tag |
+| Core、Codex、Generic、Claude 來源版本 | 1.6.0 候選版，尚待公開驗證 | 正式下載與三個套件均對應 `v1.5.0` tag |
 | 1.4.1 本機候選包與回歸驗證 | 2026-09-11 完成 | 原頂層 `ticket-release-141-build-candidate/` 目前不存在；三平台 ZIP 的本機保留副本位於 `.claude-offline/formal-release-1.4.1-20260911/source/ticket-release-141-build-a/`。396 tests、395 passed、1 Windows symlink skip；套件 inventory／checksum／來源一致性、兩次建置 81 個輸出檔案一致性及獨立 Review 通過；未實測 Claude Desktop 匯入／觸發，不等於正式 release gates 完成 |
 | Claude Plugin 公開邊界／Marketplace | 原 Ticket 1 已完成 correction | [最新接受的 Review](../evidence/claude-code-adapter-1.4.0-ticket-1-marketplace-description-correction-review.md)；不等於 authenticated host 通過 |
 | Claude router／session state | 原 Ticket 2 已完成 provisional implementation | [第十輪修正後 Review](../evidence/claude-code-adapter-1.4.0-ticket-2-review-after-tenth-corrections.md)；真實 host 若不符仍須修正 |

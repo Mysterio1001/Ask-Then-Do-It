@@ -1,6 +1,6 @@
 # 驗證手冊
 
-適用來源版本：1.5.0。此文件集合既有工具操作、選配 Claude 實測程序及重要回歸測試對照；來源／已知缺口見[工作狀態](../project/status.md)。**離線測試、來源 integrity、simulated hook 結果與真實 Claude 行為是不同證據。** Required release 驗收使用 16 項 deterministic checks；真實 Claude 行為只支援另行授權的 live-qualified 宣稱，未執行時保持 `not run`／`unverified`，不冒充也不阻擋 required release completion。
+適用來源版本：1.6.0。此文件集合既有工具操作、選配 Claude 實測程序及重要回歸測試對照；來源／已知缺口見[工作狀態](../project/status.md)。**離線測試、來源 integrity、simulated hook 結果與真實 Claude 行為是不同證據。** Required release 驗收使用 16 項 deterministic checks；真實 Claude 行為只支援另行授權的 live-qualified 宣稱，未執行時保持 `not run`／`unverified`，不冒充也不阻擋 required release completion。
 
 ## 開發環境與一般檢查
 
@@ -18,6 +18,14 @@ python scripts/validate_claude_model_evidence.py --mapping adapters/claude-code/
 ```
 
 完整 suite 會建立並清理隔離 fixtures，不直接更新根目錄 dist。針對性套件可使用 `python -m unittest discover -s tests/claude -p test_documentation.py -v` 等既有 discovery 方式。Windows 無 symlink 權限時如實記錄 skip，不把未執行的分支記為已驗證。
+
+## Full 自動派工驗收
+
+`python -m unittest discover -s tests/conformance -v` 會讀取 Core、Codex 和兩份 Claude profile 的派工表，逐一測試待辦數、執行中數量與剩餘名額的組合。規劃、實作、審查及 Generic 交接另有指令檢查。修改 Claude profile 時，逐段核對修改與情境覆蓋後才更新對應的固定快照，測試執行時不重建快照。
+
+實際驗收時，使用空白暫存目錄及本次要驗證的 Skill 來源。準備已核准的三張 Ticket，前兩張可平行，各寫入一個不同的文字檔，第三張須等待兩者通過驗收及整合，依序合併內容。只提供工作目標和已核准的計畫，讓主代理自行選擇執行方式。
+
+在支援兩個以上 Worker 的環境，檢查工具紀錄是否有兩個不同的 Worker 同時執行、第三張只在前兩者整合後才開始、主代理依授權核對整體結果，最後是否由全新唯讀代理審查。記錄實際分工、執行次序、輸出與證據限制。若無隔離能力，核對降級原因及 Review 標籤。靜態檢查不能證明實際派工，一次實測也只代表當次環境。
 
 ## 使用者等待時間
 
@@ -104,7 +112,7 @@ the fixture identity. Keep this evidence output separate from that directory.
 The staged conformance fixture maps all 30 Core rules and cumulative
 conversation/tools/multi_agent capabilities. Its `staged-unverified` status is
 intentional. It is a test recipe, not the current canonical conformance
-declaration. Current 1.5.0 declarations already exist; do not overwrite them
+declaration. Current 1.6.0 declarations already exist; do not overwrite them
 with staged-unverified fixture data.
 
 ### 執行實測

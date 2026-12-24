@@ -1,9 +1,9 @@
 # Generic Lite Workflow Prompt
 
 Prompt ID: `generic.lite-workflow`
-Prompt version: `1.5.0`
+Prompt version: `1.6.0`
 Required capability: `conversation`
-Core version: `1.5.0`
+Core version: `1.6.0`
 
 ## Required inputs
 

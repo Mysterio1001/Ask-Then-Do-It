@@ -60,6 +60,34 @@ When the resolved mode is `full`, the workflow MUST preserve the existing assura
 - A missing, unknown, conflicting, or unapproved Ticket mode MUST return the workflow to Ticket Planning rather than falling back to an implementation path.
 - A later mode change MUST return the Ticket Plan to `Draft` and block affected implementation until explicit reapproval.
 
+### Coordinate Full Tickets
+
+The main agent alone analyzes dependencies and ownership during planning, schedules work, accepts results, integrates and verifies. Respect explicit user scope. Only after Specification and Ticket Plan approval, track each Ticket's prerequisites, owner, state and evidence. Count a dependency as complete only after checking the actual change against its scope and acceptance criteria, integrating it and confirming authorized checks. Keep one active owner per Ticket.
+
+Before every scheduling decision, process failures and conflicts. Block dependents of failed or disputed Tickets. On conflict or scope drift, pause affected work. Confirm affected workers have stopped, inspect partial edits and preserve unrelated changes before retry, reassignment or local takeover. If delegation fails, reconcile started work and fall back to sequential execution. Return invalid approvals, cycles or missing prerequisites to the earliest affected gate.
+
+For local and delegated work, derive allowed checks from all Approved test choices before execution, including legacy skips. Pass only the applicable limits to each worker. Split or defer checks that could run declined tests. Never mark a required check complete without evidence.
+
+On entry and after each result, select pending Tickets with integrated prerequisites in plan order. Prefer the first ready parallel group. Parallel work must fit an approved group with settled contracts, disjoint files and core abstractions, independent verification and no fixture or migration conflicts. Recheck against active workers and the current tree. Count only mutually compatible work. If safety is uncertain or unapproved, admit one Ticket alone when idle.
+
+Use the first matching row. Ready counts selected Tickets, Active counts running workers and Free counts usable isolated worker slots capped at three minus Active. Free is zero unless the host permits isolated implementation workers under proven `multi_agent`. A reviewer alone is insufficient. A plus sign gives a lower bound and * matches any count.
+
+| Ready | Active | Free | Action |
+| --- | --- | --- | --- |
+| 0 | 0 | * | reconcile |
+| 2+ | 0 | 2+ | dispatch |
+| * | 0 | * | local |
+| 0 | 1+ | * | wait |
+| * | 1+ | 0 | wait |
+| * | 1+ | * | dispatch |
+
+- For **dispatch**, the main agent MUST automatically start one fresh worker per selected Ticket up to Free, without asking again. Use each Ticket's Approved implementation route. Send only its role, current Full proof, instructions, Approved Ticket, relevant Specification, approval and prerequisite evidence, ownership, mode, test choice and allowed checks. Workers return local evidence and blockers, then stop. No nested delegation.
+- **local** — the main agent implements one Ticket with tools. Conversation-only hosts describe the handoff and stop.
+- **wait** — await one result, then reassess immediately without waiting for the batch.
+- **reconcile** — proceed to verification only when all scoped Tickets are integrated. Otherwise resolve or report blockers. Never spin or treat stalled work as complete.
+
+After integration the main agent runs combined verification within each Ticket's test authorization. Exclude declined tests. Split checks or disclose unavailable coverage. On failure, reopen affected work and invalidate dependent results before retrying. On success, send the final diff and raw evidence to the Review stage, using a fresh read-only reviewer where supported. Report actual assignments, fallback reasons and gaps.
+
 ### Select the Full requirement mode
 
 Use normal requirement interrogation by default for a fresh, self-contained request. Select documented requirement interrogation automatically when:

@@ -1,4 +1,4 @@
-core_version: 1.5.0
+core_version: 1.6.0
 capability_profiles:
   conversation:
     includes: []

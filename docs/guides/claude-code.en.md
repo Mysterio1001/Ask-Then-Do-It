@@ -19,7 +19,7 @@ This version supports user scope; the first-install commands below use the defau
 
 After downloading, compare SHA-256 with the Release checksums file.
 
-[Download ask-then-do-it-claude-1.5.0.zip](https://github.com/Mysterio1001/Ask-Then-Do-It/releases/download/v1.5.0/ask-then-do-it-claude-1.5.0.zip)
+[Download ask-then-do-it-claude-1.6.0.zip](https://github.com/Mysterio1001/Ask-Then-Do-It/releases/download/v1.6.0/ask-then-do-it-claude-1.6.0.zip)
 
 Download and extract the complete Plugin. Add this flag each time you launch from a terminal:
 

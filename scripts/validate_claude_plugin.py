@@ -21,7 +21,7 @@ DEFAULT_PLUGIN = ROOT / "adapters" / "claude-code" / "plugin" / "ask-then-do-it"
 
 NAME = "ask-then-do-it"
 DISPLAY_NAME = "Ask Then Do It"
-VERSION = "1.5.0"
+VERSION = "1.6.0"
 REPOSITORY = "https://github.com/Mysterio1001/Ask-Then-Do-It"
 HOMEPAGE = "https://ask-then-do-it.handlebyme.com/"
 DESCRIPTION = (
@@ -209,7 +209,7 @@ MODEL_CLASSIFICATIONS = {
     "claude-sonnet-5": "claude-5",
 }
 MODEL_MAPPING_SEMANTIC_SHA256 = (
-    "127e89a8ba26d104e29bea9b395017a2da6a8308a01c5cdf94cf324704194977"
+    "7b203bb47e09cd4a461f1d333067bbd1580e4eda1afa1aa7f33440d376a149e8"
 )
 
 

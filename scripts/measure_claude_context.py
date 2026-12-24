@@ -20,7 +20,7 @@ from pathlib import Path, PurePosixPath
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "adapters/claude-code/plugin/ask-then-do-it"
 # Require captures from the current release-owned runtime.
-RUNTIME_VERSION = "1.5.0"
+RUNTIME_VERSION = "1.6.0"
 FIXTURE_ID = f"claude-context-{RUNTIME_VERSION}"
 SCENARIOS = {
     "documented-requirements": "documented-requirements.md",

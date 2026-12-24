@@ -1,4 +1,4 @@
-core_version: 1.5.0
+core_version: 1.6.0
 rules:
   CAP-DECLARE-001:
     - file: conformance.yaml
@@ -49,6 +49,9 @@ rules:
     - file: plugin/ask-then-do-it/skills/ask-then-do-it/SKILL.md
       section: Route the selected mode
       implementation: Keeps Lite separate from Ticket implementation modes and sends Full through every existing workflow stage and gate unchanged.
+    - file: plugin/ask-then-do-it/skills/ask-then-do-it/references/full-routing.md
+      section: Coordinate tickets
+      implementation: The main agent dispatches approved independent work within capacity, integrates results and verifies the combined change within each Ticket's test permissions before Review.
   LITE-QUESTIONS-001:
     - file: plugin/ask-then-do-it/skills/ask-then-do-it/references/lite-workflow.md
       section: Ask blocking questions
@@ -121,7 +124,7 @@ rules:
   ADAPTER-COVERAGE-001:
     - file: conformance.yaml
       section: implemented_rules
-      implementation: Enumerates every mandatory rule in core version 1.5.0 for deterministic shared validation.
+      implementation: Enumerates every mandatory rule in core version 1.6.0 for deterministic shared validation.
     - file: rule-mapping.yaml
       section: rules
       implementation: Resolves each mandatory rule to its concrete Codex adapter implementation.
