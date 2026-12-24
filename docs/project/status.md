@@ -1,14 +1,14 @@
 # 目前狀態與後續工作
 
-**目前可下載版本為 v1.5.0**，於台灣時間 2026-11-22 正式發布。Codex、Claude Code、Generic 三個 ZIP 與校驗檔均已從 GitHub 公開下載並驗證。[下載 v1.5.0](https://github.com/Mysterio1001/Ask-Then-Do-It/releases/tag/v1.5.0)
+**目前可下載版本為 v1.6.0**，於台灣時間 2026-12-24 正式發布。Codex、Claude Code、Generic 三個 ZIP 與校驗檔均已從 GitHub 公開下載並驗證。[下載 v1.6.0](https://github.com/Mysterio1001/Ask-Then-Do-It/releases/tag/v1.6.0)
 
-1.5.0 包含精簡確認流程、分批清理 Claude 對話狀態及通用版獨立的 `LITE.md`。完整回歸 511 項，509 項通過，2 項因 Windows 權限略過。選配的 Claude live qualification 維持 `not run`／`unverified`。[發布驗證紀錄](../evidence/ask-then-do-it-release-1.5.0.md)
+1.6.0 的 Full 模式由主代理分析依賴、分派 Ticket、整合與執行整體驗證。支援隔離代理的環境最多可同時啟用三個 Worker，整合完成後由全新的唯讀代理獨立審查。Lite 流程維持不變。完整回歸 527 項，525 項通過，2 項因 Windows 符號連結權限跳過。Claude 實機驗證維持 `not run`／`unverified`。[發布驗證紀錄](../evidence/ask-then-do-it-release-1.6.0.md)
 
 ## 已交付與證據邊界
 
 | 項目 | 狀態 | 可支持的結論 |
 | --- | --- | --- |
-| Core、Codex、Generic、Claude 來源版本 | 1.6.0 候選版，尚待公開驗證 | 正式下載與三個套件均對應 `v1.5.0` tag |
+| Core、Codex、Generic、Claude 來源版本 | 1.6.0 已發布並完成公開驗證 | 三個套件與兩份 Marketplace 設定檔均對應 `v1.6.0` 標籤 |
 | 1.4.1 本機候選包與回歸驗證 | 2026-09-11 完成 | 原頂層 `ticket-release-141-build-candidate/` 目前不存在；三平台 ZIP 的本機保留副本位於 `.claude-offline/formal-release-1.4.1-20260911/source/ticket-release-141-build-a/`。396 tests、395 passed、1 Windows symlink skip；套件 inventory／checksum／來源一致性、兩次建置 81 個輸出檔案一致性及獨立 Review 通過；未實測 Claude Desktop 匯入／觸發，不等於正式 release gates 完成 |
 | Claude Plugin 公開邊界／Marketplace | 原 Ticket 1 已完成 correction | [最新接受的 Review](../evidence/claude-code-adapter-1.4.0-ticket-1-marketplace-description-correction-review.md)；不等於 authenticated host 通過 |
 | Claude router／session state | 原 Ticket 2 已完成 provisional implementation | [第十輪修正後 Review](../evidence/claude-code-adapter-1.4.0-ticket-2-review-after-tenth-corrections.md)；真實 host 若不符仍須修正 |
@@ -46,7 +46,7 @@ Exact-host invocation、General／Claude 5 behavior、86 fresh sessions、50% co
 ## 原始本機資料
 
 - `.ticket3-preflight/claude-code-2.1.251/`：指定 binary、manifest 與 signature。原觀察 binary SHA-256 為 `8d1229a281281b98fd2dee72b3253a704be4fce4d45207200cd32a9bb5a6c909`；當時 Authenticode Valid、signer Anthropic, PBC。Detached PGP signature 未驗證，不能把下載 signature 當驗證成功。
-- `.claude-offline/verification/`：歷史狀態曾記錄 prepared behavior ledger／prompts，但目前路徑實測不存在；不得把該歷史描述當成 1.5.0 的可用 evidence。若日後另行授權 T4 optional qualification，才建立全新、不可覆寫的實測根目錄。
+- `.claude-offline/verification/`：歷史狀態曾記錄 prepared behavior ledger／prompts，但目前路徑實測不存在；不得把該歷史描述當成本版的實測證據。若日後另行授權 T4 optional qualification，才建立全新、不可覆寫的實測根目錄。
 - `.claude-offline/context/capture.json`：歷史狀態記載的本機 capture template 路徑目前不存在；checked-in template 為 `tests/release/fixtures/claude-context-proxy/capture-template.json`，仍未取得本次 actual capture。
 - `.claude-offline/doc-alignment-1.4.0/`：before snapshot、raw Red／Green／integration logs、candidate hashes、build-a。重複 build-b 在清理前逐檔核對；其原始副本保存在[清理快照](../evidence/release-history.md#archive)。
 - `.claude-offline/publication/`、`.claude-offline/main-revert/`：發布／復原資料仍保留；不能因 Git 忽略就當成不存在或可任意刪除。歷史記載的 `.claude-offline/vscode-live/` 目前實測不存在，不把舊描述當成可用 observation。

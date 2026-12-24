@@ -83,7 +83,7 @@ Codex catalog 位於 `.agents/plugins/marketplace.json`，Claude 位於 `.claude
 
 ## Unresolved items
 
-Claude actual host／profile／context／smoke 目前均為 optional／deferred qualification，未執行且不得標成 passed。1.5.0 套件已從正式提交重建並完成公開驗證，見[發布紀錄](../evidence/ask-then-do-it-release-1.5.0.md)；1.4.2 的核准紀錄見下方。提交前瘦身已使舊 source-selection／binding／staging identities 失效，不得沿用；最終 Git commit 與從它重建的 candidate bytes才是 authority。Codex exact GPT-5.x／GPT-6 fresh-session compatibility仍是非 release blocker 的 deferred／`unverified`項目。既有未接受架構提案維持 future proposals，不代表已授權重構。
+Claude actual host／profile／context／smoke 目前均為 optional／deferred qualification，未執行且不得標成 passed。1.6.0 套件已從正式提交重建並完成公開驗證，見[發布紀錄](../evidence/ask-then-do-it-release-1.6.0.md)；1.4.2 的核准紀錄見下方。提交前瘦身已使舊 source-selection／binding／staging identities 失效，不得沿用；最終 Git commit 與從它重建的 candidate bytes才是 authority。Codex exact GPT-5.x／GPT-6 fresh-session compatibility仍是非 release blocker 的 deferred／`unverified`項目。既有未接受架構提案維持 future proposals，不代表已授權重構。
 
 新增其他 adapters、universal installer／registry、Claude 非 user scopes、Desktop／web/cloud、unattended updates、private fork 分發、Community Marketplace 與 signing/provenance 方案均待後續決策。官方 bare aliases 是否顯示與 exact invocation 仍按實測記錄，不作多一個受支援公開入口的承諾。
 
